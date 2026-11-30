@@ -69,8 +69,8 @@ img { max-width: 100%; }
 .store b { font-size: 16px; }
 .store.off { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); pointer-events: none; }
 .stores { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.stores .store { width: 224px; box-sizing: border-box; justify-content: center; } /* 스토어 버튼 두 개 폭을 같게, 내용은 가운데 */
-.stores .store span { text-align: left; width: 156px; white-space: nowrap; } /* 안쪽 묶음 폭을 같게 해서 아이콘·글자 시작점을 두 버튼에서 맞춤 */
+.stores .store { width: 224px; box-sizing: border-box; justify-content: flex-start; padding-left: 18px; } /* 두 버튼 폭 같게, 로고는 같은 자리 */
+.stores .store span { flex: 1; text-align: center; white-space: nowrap; } /* 글자는 로고 오른쪽 남은 공간의 가운데 */
 
 /* 카드 공통 */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
