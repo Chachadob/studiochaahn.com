@@ -72,6 +72,39 @@ img { max-width: 100%; }
 .stores .store { width: 224px; box-sizing: border-box; justify-content: flex-start; padding-left: 18px; } /* 두 버튼 폭 같게, 로고는 같은 자리 */
 .stores .store span { flex: 1; text-align: center; white-space: nowrap; } /* 글자는 로고 오른쪽 남은 공간의 가운데 */
 
+/* 플레이 화면 · 영상 (게임 페이지) */
+.media { position: relative; }
+.player { position: relative; display: block; overflow: hidden; border-radius: 16px; background: #000; aspect-ratio: 16 / 9; box-shadow: var(--shadow); }
+.player.tall { aspect-ratio: 540 / 1174; border-radius: 14px; } /* 스크린샷과 같은 높이 */
+.player img, .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.player .play { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%;
+  background: rgba(13,15,18,.72); box-shadow: 0 0 0 2px rgba(255,255,255,.85); transition: transform .15s, background .15s; }
+.player .play::after { content: ""; position: absolute; left: 27px; top: 21px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
+.player:hover .play, .player:focus-visible .play { transform: scale(1.08); background: #e62117; }
+.player .cap { position: absolute; left: 12px; bottom: 10px; font-size: 12.5px; font-weight: 700; color: #fff; background: rgba(13,15,18,.72); padding: 3px 10px; border-radius: 999px; }
+.media-note { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.media-note a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.media-note a:hover { text-decoration: underline; }
+.shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 4px 0 12px;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.shots > * { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+.shots .player img { height: 100%; border-radius: 0; box-shadow: none; }
+.shots.wide > * { width: calc((100% - 24px) / 3); }
+.shots.tall > * { width: calc((100% - 48px) / 5); }
+.media + .media { margin-top: 16px; }
+.shots-nav { position: absolute; top: calc(50% - 26px); width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow), 0 0 0 1px var(--line); font-size: 18px; line-height: 40px; padding: 0; display: none; }
+.shots-nav.prev { left: -14px; } .shots-nav.next { right: -14px; }
+.shots-nav[disabled] { opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .has-nav .shots-nav { display: block; } }
+@media (max-width: 760px) {
+  .shots.wide > * { width: 82%; }
+  .shots.tall > * { width: 44%; }
+  .shots { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+}
+@media (max-width: 560px) { .shots { margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; } }
+
 /* 카드 공통 */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 
