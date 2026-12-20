@@ -13,10 +13,14 @@
 <meta property="og:description" content="서울의 1인 게임 스튜디오 · An independent game studio from Seoul, Korea">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://studiochaahn.com/">
-<meta property="og:image" content="https://studiochaahn.com/assets/studio_logo.png">
+<meta property="og:image" content="https://studiochaahn.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
@@ -91,9 +95,10 @@
   .contact .btn { background: #fff; color: #0f4c63; }
 
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 28px; }
-    .logo-card { order: -1; padding: 20px 22px 16px; width: min(320px, 100%); margin: 0 auto; }
-    .logo-card p { margin-top: 10px; font-size: 12px; }
+    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 20px; }
+    /* 로고는 위쪽 바에도 있으니 모바일에선 작게: 첫 화면에 제목·버튼이 보이게 */
+    .logo-card { order: -1; padding: 14px 18px; width: min(200px, 60%); margin: 0 auto; border-radius: 20px; }
+    .logo-card p { display: none; }
     .games { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
